@@ -33,7 +33,7 @@ This design<ref>Rapeaux A. and Constandinou T.G., [https://doi.org/10.1101/2020.
 
 ===Instrument control and communication===
 * Isolated USB interface (Virtual COM Port)
-* Isolated 3.3 V TTL stimulation trigger
+* Isolated 3.3 V TTL stimulation output
 
 ==Links==
 
