@@ -48,3 +48,6 @@ This design<ref>Rapeaux, Adrien and Constandinou, Timothy G., [https://doi.org/1
 [[Disclaimers]]
 
 [[Modifying the Source]]
+
+# References
+{{Reflist}}
