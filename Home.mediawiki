@@ -7,20 +7,20 @@ This is a modular, extendable, HFAC block-capable multi-channel stimulator for e
 This design was published as a preprint on [https://www.biorxiv.org/ bioRxiv].
 <!--The final version of the manuscript was published on the Journal of Neural Engineering (link to journal homepage, link to paper on journal or other suitable database as it is open-source-->
 
-## This Stimulator IS
+===This Stimulator IS===
 * Designed for neurophysiology experiments
 * [[HFAC block|HFAC block]] capable
 * Multichannel for monopolar stimulation, single-channel for bipolar stimulation
 * Suitable for ''in-vitro'', ''ex-vivo'' and acute ''in-vivo'' experimental approaches
 
-## This Stimulator IS NOT
+===This Stimulator IS NOT==
 * Implantable
 * For Human Use
 * A Medical Device
 
-# Features
+==Features==
 
-## Stimulator
+===Stimulator===
 * 4 independent monopolar stimulation channels
 * ± 15 V Output compliance
 * ± 10 mA Max. current output
@@ -31,11 +31,11 @@ This design was published as a preprint on [https://www.biorxiv.org/ bioRxiv].
 * 30 million Max. timing events for high-frequency repetitive waveforms (e.g. HFAC waveforms)
 * 50 kHz Max. stimulation frequency (10 µs minimum phase or interphase duration)
 
-## Instrument control and communication
+===Instrument control and communication===
 * Isolated USB interface (Virtual COM Port)
 * Isolated 3.3 V TTL stimulation trigger
 
-# Links
+==Links==
 
 [[Set up and Installation Instructions]]
 
