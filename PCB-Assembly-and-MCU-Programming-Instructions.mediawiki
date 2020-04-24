@@ -38,11 +38,30 @@ Programming the development board requires installing a programming toolkit. The
 # Install [https://www.segger.com/downloads/flasher/ SEGGER Jlink debugger/flash driver].
 # Install GNU Arm Eclipse Plugins: in Eclipse IDE find help->marketplace, then search for GNU MCU Eclipse and Mylyn packages and install both. Close Marketplace.
 # Install Eclipse J-link Debugging: In Eclipse help->Install New Software: Search for C/C++ Development Tools and install. In Installed Software tab: search for J-link Debugging and ensure GNU MCU C/C++ J-link Debugging is installed # If J-link Debugging is '''not''' installed, click Add in available software window, enter http://gnu-mcu-eclipse.netlify.com/v4-neon-updates, select work with address you just added, install GNU ARM & RISCV C/C++ Cross Development Tools, ensure J-link Debugging is installed.
-# You now should have a functioning toolchain to flash the K64F development board. Open the Eclipse project located in the folder: HFAC_Stimulator_MCU of this repository.
-# In Window->Preferences:
-## In Build->Build Variables create variable KSDK_PATH, type Path, pointing to the SDK folder e.g. ~/K64F_SDK/
-## In MCU->Global ARM Toolchain Path, ensure there is a path configured, if not try selecting a version using the xPack button.
-## In MCU-> Global Build Tools Path, same
-## In MCU->Global SEGGER J-Link Path, set the path to the JLink Debugger executable (should be installation folder of Segger’s software) if not set.
+# Download the [https://www.segger.com/products/debug-probes/j-link/models/other-j-links/opensda-sda-v2/ SEGGER J-link firmware] for the K64F Development board and follow instructions on the site to flash the development board with this firmware. This makes it programmable using J-link.
+# Download the [https://mcuxpresso.nxp.com/en/welcome MCUXpresso SDK] for the Freedom K64F development board. You will have to create an NXP account. Store the SDK in a dedicated folder. Avoid spaces in the names of folders in the path (Complete path should contain no spaces).
+# Some changes have to be made to the SDK for the project to compile correctly. Navigate to the SDK folder.
+## In devices->MK64F12->utilities:
+*** remove debug_console folder
+*** remove str folder
+*** delete fsl_assert.c file
+## In devices->MK64F12->drivers:
+*** replace fsl_edma.h with the version in this repository (adds eDMA functionality that is not in the base file)
+# Download the Eclipse project located in the folder: HFAC_Stimulator_MCU of this repository, and open in Eclipse.
+# Right click the project in the project explorer and click Properties:
+## In C/C++ Build->Environment create variable KSDK_PATH, type Path, pointing to the SDK folder
+## In MCU->ARM Toolchain Path, ensure there is a path configured, if not try selecting a version using the xPack button.
+## In MCU->Build Tools Path, same
+## In MCU->SEGGER J-Link Path, set the path to the JLink Debugger executable (should be installation folder of Segger’s software) if not set.
+# You now should be able to build the project and flash the K64F development board.
+## Right click the project in the project explorer and clean, then in build configurations->set active to 'Release'
+## Build Project
+## In Run->Debug Configurations, create New GDB SEGGER J-link configuration
+### In Debugger tab, ensure there is a path to the debugger
+### set endianness to little
+### Connection to USB
+### Interface to SWD
+## Execute Debug
+## Upon success flashing the MCU, terminate the debug session, the MCU is ready.
 
 Work in Progress...
