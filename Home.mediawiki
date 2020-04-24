@@ -37,6 +37,8 @@ This design<ref>Rapeaux A. and Constandinou T.G., [https://doi.org/10.1101/2020.
 
 ==Links==
 
+[[PCB Assembly and MCU Programming Instructions]]
+
 [[Set up and Installation Instructions]]
 
 [[Usage Instructions]]
