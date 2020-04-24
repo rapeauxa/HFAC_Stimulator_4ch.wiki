@@ -15,7 +15,7 @@ This page is about assembling a stimulator PCB from a bare PCB and components. D
 
 ==Instructions==
 # Place the stencil over the PCBs and use as a mask to coat pads with solder paste. Try to ensure solder paste layer is uniform and no thicker than half a millimeter. Add or remove solder paste to/from pads where there is not enough/too much solder paste.
-# Assuming you do not have automatic placement machines, place smaller SMD components first using tweezers, moving on to larger components. Do the top face of the PCB first. The PCB is very dense and does not have a silkscreen. Work by choosing a packet of components, matching them to component designators using the BOM, then locate the corresponding components on the board using [https://www.altium.com/viewer/|Altium viewer] for example.
+# Assuming you do not have automatic placement machines, place smaller SMD components first using tweezers, moving on to larger components. Do the top face of the PCB first. The PCB is very dense and does not have a silkscreen. Work by choosing a packet of components, matching them to component designators using the BOM, then locate the corresponding components on the board using [https://www.altium.com/viewer/ Altium viewer] for example.
 # Do not place any through-hole components during this first soldering step.
 # Following soldering paste instructions, 'bake' the PCB using the reflow oven or hot air gun. Finished soldering joints should be shiny and smooth.
 # Repeat on the bottom face of the PCB. When baking support the PCB using edges only. None of the top face components should fall.
