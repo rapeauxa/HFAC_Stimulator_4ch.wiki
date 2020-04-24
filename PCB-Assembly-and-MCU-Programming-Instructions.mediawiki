@@ -1,6 +1,7 @@
 This page is about assembling a stimulator PCB from a bare PCB and components. Design files in the repository contain the Altium PCBProject source files and manufacturing Gerbers as well as a Bill of Materials with a list of all components.
 
-==What you will need==
+==PCB Assembly==
+===What you will need===
 * Bare stimulator PCBs (more than one is recommended in case of mistakes)
 * Stencil for the stimulator PCBs
 * Components on the BOM (orders from several retailers such as RS, Digikey, Mouser may be necessary as a single retailer is unlikely to have all items)
@@ -13,7 +14,7 @@ This page is about assembling a stimulator PCB from a bare PCB and components. D
 * Flux pen or syringe
 * Copper wick
 
-==Instructions==
+===Instructions===
 # Place the stencil over the PCBs and use as a mask to coat pads with solder paste. Try to ensure solder paste layer is uniform and no thicker than half a millimeter. Add or remove solder paste to/from pads where there is not enough/too much solder paste.
 # Assuming you do not have automatic placement machines, place smaller SMD components first using tweezers, moving on to larger components. Do the top face of the PCB first. The PCB is very dense and does not have a silkscreen. Work by choosing a packet of components, matching them to component designators using the BOM, then locate the corresponding components on the board using [https://www.altium.com/viewer/ Altium viewer] for example.
 # Do not place any through-hole components during this first soldering step.
@@ -21,3 +22,27 @@ This page is about assembling a stimulator PCB from a bare PCB and components. D
 # Repeat on the bottom face of the PCB. When baking support the PCB using edges only. None of the top face components should fall.
 # Inspect the soldering joints on both faces of the PCB carefully, paying special attention to all ICs with small pitch pins. Remove any solder bridges between pins by applying flux and melting the bridge using the soldering iron. Using copper wick may help remove solder bridges.
 # Solder through-hole components using soldering wire. If not using rosin-core wire apply flux before soldering. Do not solder DIP ICs directly, instead solder DIP IC sockets to the PCB. For dual row vertical headers, cut headers that are too long to the right size using the hacksaw. Be careful to solder headers to right way! Place the headers on the PCB and then plug the assembly into the K64F development board. The Stimulator module should plug into the top of the board and the face with the most components (top face) should face upwards.
+
+
+==MCU Programming==
+===What you will need===
+* K64F Freedom Development board
+* USB A to USB micro cable (supplied with development board)
+* Computer running Windows 7 or above, or up to date Mac OS.
+* Internet connection
+
+===Instructions for Programming===
+Programming the development board requires installing a programming toolkit. The MCU code for the stimulator was developed using the [https://www.eclipse.org/ Eclipse IDE].
+# Install [https://www.eclipse.org/downloads/ Eclipse IDE].
+# Install [https://launchpad.net/gcc-arm-embedded/+download GNU Toolchain for ARM Processors].
+# Install [https://www.segger.com/downloads/flasher/ SEGGER Jlink debugger/flash driver].
+# Install GNU Arm Eclipse Plugins: in Eclipse IDE find help->marketplace, then search for GNU MCU Eclipse and Mylyn packages and install both. Close Marketplace.
+# Install Eclipse J-link Debugging: In Eclipse help->Install New Software: Search for C/C++ Development Tools and install. In Installed Software tab: search for J-link Debugging and ensure GNU MCU C/C++ J-link Debugging is installed # If J-link Debugging is '''not''' installed, click Add in available software window, enter http://gnu-mcu-eclipse.netlify.com/v4-neon-updates, select work with address you just added, install GNU ARM & RISCV C/C++ Cross Development Tools, ensure J-link Debugging is installed.
+# You now should have a functioning toolchain to flash the K64F development board. Open the Eclipse project located in the folder: HFAC_Stimulator_MCU of this repository.
+# In Window->Preferences:
+## In Build->Build Variables create variable KSDK_PATH, type Path, pointing to the SDK folder e.g. ~/K64F_SDK/
+## In MCU->Global ARM Toolchain Path, ensure there is a path configured, if not try selecting a version using the xPack button.
+## In MCU-> Global Build Tools Path, same
+## In MCU->Global SEGGER J-Link Path, set the path to the JLink Debugger executable (should be installation folder of Segger’s software) if not set.
+
+Work in Progress...
