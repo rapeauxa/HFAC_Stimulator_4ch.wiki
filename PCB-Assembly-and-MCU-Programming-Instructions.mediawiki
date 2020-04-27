@@ -1,4 +1,4 @@
-This page is about assembling a stimulator PCB from a bare PCB and components. Design files in the repository contain the Altium PCBProject source files and manufacturing Gerbers as well as a Bill of Materials with a list of all components.
+This page is about assembling a stimulator PCB from a bare PCB and components, as well as programming the MCU with the Stimulator program using a flash programmer. Design files in the repository contain the Altium PCBProject source files and manufacturing Gerbers as well as a Bill of Materials with a list of all components.
 
 ==PCB Assembly==
 ===What you will need===
