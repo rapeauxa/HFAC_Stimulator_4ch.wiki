@@ -45,7 +45,13 @@ The PC code allows the user to control the stimulator from a PC using MATLAB. No
 
 For the current version of the code as of April 2020:
 ===What you will need===
-# PC running Matlab
-# realterm (with ActiveX control enabled; this is what enables Matlab to control realterm)
+# Install [https://uk.mathworks.com/products/matlab.html Matlab] on the PC
+# Install [https://sourceforge.net/projects/realterm/ realterm] (with ActiveX control enabled; this is what enables Matlab to control realterm). Some useful information about realterm can also be found [https://realterm.sourceforge.io/ here].
 
-If any questions on code functionality do not hesitate to contact [mailto:adrien.rapeaux13@ic.ac.uk the author]
+In most cases the purpose of modifying the PC code will be to automate stimulation protocols for experiments. Before the stimulator is operational, remember to run HFAC_4ch_Stimulator_Initialization as specified in [[Usage Instructions]]. Start from HFAC_4ch_Monophasic_Stimulation for example to make new stimulation scripts.
+
+If any questions on code functionality do not hesitate to contact [mailto:adrien.rapeaux13@ic.ac.uk the author].
+
+==Modifying the PCB Design Files==
+
+PCB design was carried out on Altium Designer. The project can be imported directly by downloading the 'HFAC_Stimulator_PCB' folder within this repository. Upon request [mailto:adrien.rapeaux13@ic.ac.uk the author] can provide design files compatible with free software such as KiCAD and providing a dedicated project structure for these files is planned in the future.
