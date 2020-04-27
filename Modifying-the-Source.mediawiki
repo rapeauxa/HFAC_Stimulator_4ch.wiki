@@ -26,7 +26,7 @@ The MCU code for the stimulator was developed using the [https://www.eclipse.org
 # You now should be able to build the project and flash the K64F development board.
 ## Right click the project in the project explorer and clean, then in build configurations->set active to 'Release'
 ## Build Project
-# With the obtained .hex and .elf files, flashing the MCU should now be possible using Jlink's tools; refer to []. Otherwise Jlink can beused from within Eclipse to flash the microcontroller using a 'Debug' or 'Run' profile.
+# With the obtained .hex and .elf files, flashing the MCU should now be possible using Jlink's tools; refer to [PCB Assembly and MCU Programming Instructions]. Otherwise Jlink can beused from within Eclipse to flash the microcontroller using a 'Debug' or 'Run' profile.
 
 ===Running the MCU code from Eclipse===
 For example:
