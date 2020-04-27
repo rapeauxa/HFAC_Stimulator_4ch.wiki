@@ -26,26 +26,26 @@ The MCU code for the stimulator was developed using the [https://www.eclipse.org
 # You now should be able to build the project and flash the K64F development board.
 ## Right click the project in the project explorer and clean, then in build configurations->set active to 'Release'
 ## Build Project
-# With the obtained .hex and .elf files, flashing the MCU should now be possible using Jlink's tools; refer to [PCB Assembly and MCU Programming Instructions]. Otherwise Jlink can beused from within Eclipse to flash the microcontroller using a 'Debug' or 'Run' profile.
+# With the obtained .hex and .elf files, flashing the MCU should now be possible using Jlink's tools; refer to [[PCB Assembly and MCU Programming Instructions]]. Otherwise Jlink can beused from within Eclipse to flash the microcontroller using a 'Debug' or 'Run' profile.
 
 ===Running the MCU code from Eclipse===
 For example:
-## In Run->Debug Configurations, create New GDB SEGGER J-link configuration
-### In Debugger tab, ensure there is a path to the debugger
-### set endianness to little
-### Connection to USB
-### Interface to SWD
-## Execute Debug (or Run)
-## Upon success flashing the MCU, terminate the Debug/Run session, the MCU is ready. Once powered again it will run the Stimulator program.
+# In Run->Debug Configurations, create New GDB SEGGER J-link configuration
+## In Debugger tab, ensure there is a path to the debugger
+## set endianness to little
+## Connection to USB
+## Interface to SWD
+# Execute Debug (or Run)
+# Upon success flashing the MCU, terminate the Debug/Run session, the MCU is ready. Once powered again it will run the Stimulator program.
 
-Once it has been verified that the project compiles in Eclipse and runs on the MCU, the code can be changed to suit your particular application. If any questions on code functionality do not hesitate
+Once it has been verified that the project compiles in Eclipse and runs on the MCU, the code can be changed to suit your particular application.
 
 ==Modifying the PC side code==
-The PC code allows the user to control the stimulator from a PC using MATLAB. No MATLAB toolboxes are required, however a third-party program is required to improve the interface between MATLAB and PC COM ports. Natively, MATLAB serial operations are not suitable for streaming data from a high-speed serial interface and the stimulator was designed so that in the future a neural recording module can be added on top of the existing device. To make this possible a separate processor thread on the PC is required to manage serial operations. On MATLAB this can be done by using [realterm  https://sourceforge.net/projects/realterm/] on Windows (or Linux through Wine). The code has been written assuming that Realterm is being used, however it is relatively straightforward to port to standalone MATLAB if the use case is to drive the stimulator only, as that does not require high data throughput.
+The PC code allows the user to control the stimulator from a PC using MATLAB. No MATLAB toolboxes are required, however a third-party program is required to improve the interface between MATLAB and PC COM ports. Natively, MATLAB serial operations are not suitable for streaming data from a high-speed serial interface and the stimulator was designed so that in the future a neural recording module can be added on top of the existing device. To make this possible a separate processor thread on the PC is required to manage serial operations. On MATLAB this can be done by using [https://sourceforge.net/projects/realterm/ realterm] on Windows (or Linux through Wine). The code has been written assuming that Realterm is being used, however it is relatively straightforward to port to standalone MATLAB if the use case is to drive the stimulator only, as that does not require high data throughput.
 
 For the current version of the code as of April 2020:
 ===What you will need===
 # PC running Matlab
 # realterm (with ActiveX control enabled; this is what enables Matlab to control realterm)
 
-
+If any questions on code functionality do not hesitate to contact [mailto:adrien.rapeaux13@ic.ac.uk the author]
