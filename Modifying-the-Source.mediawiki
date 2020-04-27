@@ -50,8 +50,28 @@ For the current version of the code as of April 2020:
 
 In most cases the purpose of modifying the PC code will be to automate stimulation protocols for experiments. Before the stimulator is operational, remember to run HFAC_4ch_Stimulator_Initialization as specified in [[Usage Instructions]]. Start from HFAC_4ch_Monophasic_Stimulation for example to make new stimulation scripts.
 
-If any questions on code functionality do not hesitate to contact [mailto:adrien.rapeaux13@ic.ac.uk the author].
+The PC-side code is published under a GNU GPL 
+
+If any questions on code functionality do not hesitate to contact the author (see [[Home]]).
+
 
 ==Modifying the PCB Design Files==
 
-PCB design was carried out on Altium Designer. The project can be imported directly by downloading the 'HFAC_Stimulator_PCB' folder within this repository. Upon request [mailto:adrien.rapeaux13@ic.ac.uk the author] can provide design files compatible with free software such as KiCAD and providing a dedicated project structure for these files is planned in the future.
+PCB design was carried out on Altium Designer. The project can be imported directly by downloading the 'HFAC_Stimulator_PCB' folder within this repository. Upon request the author (see [[Home]]) can provide design files compatible with free software such as KiCAD and providing a dedicated project structure for these files is planned in the future.
+
+The following instructions assume a license to use Altium Designer.
+===What you will need===
+* PC running Windows
+* Internet connection
+
+===Instructions===
+# Download the 'HFAC_Stimulator_PCB' project folder.
+# Import the project into Altium Designer using the .pcbproject file.
+
+===Notes===
+* The circuit design files are arranged in a flat hierarchy. This means each Howland Current Pump schematic is independent from the others and any changes made to one will have to be manually added to the others if all Howland circuits are to perform the same.
+* The circuit design files are published under a CC-BY 4.0 International license (see license file in the corresponding folder).
+* Power Supply.schdoc uses a design created with the [https://www.analog.com/en/products/adp5070.html#product-tools ADP507X Design tool] provided by Analog Devices for the ADP5070<ref>component manufacturers and values were followed as closely as possible, with the notable exception of the inductors. Inductors suggested by the tool were unshielded and caused noise issues; there were subsequently replaced with shielded versions as marked on the BOM in the HFAC_Stimulator_PCB folder.</ref>.
+
+==References==
+<references/>
