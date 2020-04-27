@@ -32,7 +32,14 @@ This page is about assembling a stimulator PCB from a bare PCB and components. D
 * Internet connection
 
 ===Instructions for Programming===
-Programming the development board requires installing a programming toolkit. The MCU code for the stimulator was developed using the [https://www.eclipse.org/ Eclipse IDE].
+Programming the development board requires installing a programming toolkit. If you are familiar with MCU programmers different from SEGGER's Jlink then you can use either the .hex or .elf files found in HFAC_Stimulator_MCU->Release within this repository with your own programmer. Otherwise continue with the following instructions.
+# Install [https://www.segger.com/downloads/flasher/ SEGGER Jlink debugger/flash driver].
+# Download the [https://www.segger.com/products/debug-probes/j-link/models/other-j-links/opensda-sda-v2/ SEGGER J-link firmware] for the K64F Development board and follow instructions on the site to flash the development board with this firmware. This makes it programmable using J-link from Segger.
+# Once the microcontroller has been flashed with the new firmware, unplug and plug the microcontroller USB connection to the PC again.
+# Execute J-flash which should have been installed with the Jlink flash driver.
+# Select the MCU model within Vendor->NXP->MK64FN*** and flash from the .elf or .hex files.
+
+The MCU code for the stimulator was developed using the [https://www.eclipse.org/ Eclipse IDE].
 # Install [https://www.eclipse.org/downloads/ Eclipse IDE].
 # Install [https://launchpad.net/gcc-arm-embedded/+download GNU Toolchain for ARM Processors].
 # Install [https://www.segger.com/downloads/flasher/ SEGGER Jlink debugger/flash driver].
