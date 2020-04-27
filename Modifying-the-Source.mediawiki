@@ -1,0 +1,51 @@
+==About==
+This page details procedures to modify the code on the MCU, on the PC, or modifying the PCB design files.
+
+==Modifying the MCU code==
+The MCU code for the stimulator was developed using the [https://www.eclipse.org/ Eclipse IDE] and the MCUXpresso SDK on Windows, however the following instructions have been shown to work on MAC and presumably will also work on Linux with some adaptation. Eclipse, its plugins and SEGGER's J-link drivers are all cross-platform.
+# Install [https://www.eclipse.org/downloads/ Eclipse IDE].
+# Install [https://launchpad.net/gcc-arm-embedded/+download GNU Toolchain for ARM Processors].
+# Install [https://www.segger.com/downloads/flasher/ SEGGER Jlink debugger/flash driver].
+# Install GNU Arm Eclipse Plugins: in Eclipse IDE find help->marketplace, then search for GNU MCU Eclipse and Mylyn packages and install both. Close Marketplace.
+# Install Eclipse J-link Debugging: In Eclipse help->Install New Software: Search for C/C++ Development Tools and install. In Installed Software tab: search for J-link Debugging and ensure GNU MCU C/C++ J-link Debugging is installed # If J-link Debugging is '''not''' installed, click Add in available software window, enter http://gnu-mcu-eclipse.netlify.com/v4-neon-updates, select work with address you just added, install GNU ARM & RISCV C/C++ Cross Development Tools, ensure J-link Debugging is installed.
+# Download the [https://www.segger.com/products/debug-probes/j-link/models/other-j-links/opensda-sda-v2/ SEGGER J-link firmware] for the K64F Development board and follow instructions on the site to flash the development board with this firmware. This makes it programmable using J-link.
+# Download the [https://mcuxpresso.nxp.com/en/welcome MCUXpresso SDK] for the Freedom K64F development board. You will have to create an NXP account. Store the SDK in a dedicated folder. Avoid spaces in the names of folders in the path (Complete path should contain no spaces).
+# Some changes have to be made to the SDK for the project to compile correctly. Navigate to the SDK folder.
+## In devices->MK64F12->utilities:
+*** remove debug_console folder
+*** remove str folder
+*** delete fsl_assert.c file
+## In devices->MK64F12->drivers:
+*** replace fsl_edma.h with the version in this repository (adds eDMA functionality that is not in the base file)
+# Download the Eclipse project located in the folder: HFAC_Stimulator_MCU of this repository, and open in Eclipse.
+# Right click the project in the project explorer and click Properties:
+## In C/C++ Build->Environment create variable KSDK_PATH, type Path, pointing to the SDK folder
+## In MCU->ARM Toolchain Path, ensure there is a path configured, if not try selecting a version using the xPack button.
+## In MCU->Build Tools Path, same
+## In MCU->SEGGER J-Link Path, set the path to the JLink Debugger executable (should be installation folder of Segger’s software) if not set.
+# You now should be able to build the project and flash the K64F development board.
+## Right click the project in the project explorer and clean, then in build configurations->set active to 'Release'
+## Build Project
+# With the obtained .hex and .elf files, flashing the MCU should now be possible using Jlink's tools; refer to []. Otherwise Jlink can beused from within Eclipse to flash the microcontroller using a 'Debug' or 'Run' profile.
+
+===Running the MCU code from Eclipse===
+For example:
+## In Run->Debug Configurations, create New GDB SEGGER J-link configuration
+### In Debugger tab, ensure there is a path to the debugger
+### set endianness to little
+### Connection to USB
+### Interface to SWD
+## Execute Debug (or Run)
+## Upon success flashing the MCU, terminate the Debug/Run session, the MCU is ready. Once powered again it will run the Stimulator program.
+
+Once it has been verified that the project compiles in Eclipse and runs on the MCU, the code can be changed to suit your particular application. If any questions on code functionality do not hesitate
+
+==Modifying the PC side code==
+The PC code allows the user to control the stimulator from a PC using MATLAB. No MATLAB toolboxes are required, however a third-party program is required to improve the interface between MATLAB and PC COM ports. Natively, MATLAB serial operations are not suitable for streaming data from a high-speed serial interface and the stimulator was designed so that in the future a neural recording module can be added on top of the existing device. To make this possible a separate processor thread on the PC is required to manage serial operations. On MATLAB this can be done by using [realterm  https://sourceforge.net/projects/realterm/] on Windows (or Linux through Wine). The code has been written assuming that Realterm is being used, however it is relatively straightforward to port to standalone MATLAB if the use case is to drive the stimulator only, as that does not require high data throughput.
+
+For the current version of the code as of April 2020:
+===What you will need===
+# PC running Matlab
+# realterm (with ActiveX control enabled; this is what enables Matlab to control realterm)
+
+
